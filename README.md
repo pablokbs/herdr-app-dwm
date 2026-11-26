@@ -12,6 +12,11 @@ move focus with the keyboard, and keep the interface centered on the work.
 
 ## The layouts
 
+The animated preview switches between both layouts, with OpenCode, Claude, and
+a synthetic log stream running side by side. Captured at 150% UI zoom.
+
+![Animated demo of the dwm and dwm-modern layouts](docs/herdr-app-dwm.gif)
+
 ### `dwm`: compact and direct
 
 The window has three regions: a control bar, the native tab bar, and the
