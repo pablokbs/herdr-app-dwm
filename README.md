@@ -1,136 +1,136 @@
 # Herdr App DWM
 
-Dos layouts para **Herdr App** inspirados en el flujo de trabajo de
-[dwm](https://dwm.suckless.org/): mantener visibles los terminales de la pestaña
-activa, cambiar el foco con el teclado y dedicar la interfaz a la tarea actual.
+Two layouts for **Herdr App**, inspired by the workflow of
+[dwm](https://dwm.suckless.org/): keep the terminals in the active tab visible,
+move focus with the keyboard, and keep the interface centered on the work.
 
-> Esto es un mod para **Herdr App**, no para Herdr TUI. Compone terminales que
-> ya existen en Herdr; no modifica ni sustituye el árbol nativo de splits.
+> This is a mod for **Herdr App**, not Herdr TUI. It arranges terminals that
+> already exist in Herdr; it does not replace or rewrite Herdr's native split
+> tree.
 
-## Los dos layouts
+[Read this guide in Spanish](README.es.md).
 
-### `dwm`: compacto y directo
+## The layouts
 
-La ventana tiene tres regiones: una barra de controles, la barra nativa de
-pestañas y el área de terminales. El terminal master ocupa inicialmente el 55%
-izquierdo; los demás se apilan a la derecha en partes iguales.
+### `dwm`: compact and direct
 
-![Layout dwm: master a la izquierda y stack de terminales a la derecha](docs/dwm.png)
+The window has three regions: a control bar, the native tab bar, and the
+terminal area. The master starts at 55% of the width on the left; remaining
+terminals are stacked evenly on the right.
 
-La barra superior contiene los controles de tiling y muestra el número de
-terminales y el ancho del master. La barra de pestañas aparece cuando el space
-tiene más de una pestaña.
+![dwm layout: master on the left and a terminal stack on the right](docs/dwm.png)
 
-### `dwm-modern`: navegación arriba, terminales al frente
+The top bar contains the tiling controls and shows the number of terminals and
+the master's width. The tab bar appears when the space has more than one tab.
 
-Modern elimina la sidebar. Dos filas compactas en la parte superior muestran
-los **spaces** y los **agentes** como pestañas seleccionables. Haz click en un
-space para cambiar de contexto o en un agente para enfocarlo. Los indicadores
-de color muestran el estado del agente.
+### `dwm-modern`: navigation on top, terminals up front
 
-![Layout dwm-modern: navegación superior y composición master/stack](docs/dwm-modern.png)
+Modern removes the sidebar. Two compact rows at the top show **spaces** and
+**agents** as selectable tabs. Click a space to switch context or an agent to
+focus it. Colored indicators show agent status.
 
-Debajo están las pestañas nativas y el área de terminales a ancho completo. En
-el pie, `[]=` vuelve a tiled y `[M]` activa monocle; a la derecha permanece la
-barra de estado. La barra nativa de pestañas se oculta si solo hay una.
+![dwm-modern layout: top navigation and master/stack composition](docs/dwm-modern.png)
 
-Los nombres de spaces y agentes de estas capturas están difuminados para no
-publicar información personal; la composición y los controles son capturas
-reales de Herdr App.
+Below are the native tabs and a full-width terminal area. The footer has `[]=`
+for tiled mode and `[M]` for monocle on the left, with a status bar alongside.
+The native tab bar is hidden when there is only one tab.
 
-## Cómo funciona el tiling
+Space and agent names in these screenshots are blurred to avoid publishing
+personal information; the layout and controls are real Herdr App captures.
 
-El controlador ordena los terminales de la pestaña activa y dibuja una
-composición master/stack:
+## How tiling works
+
+The controller orders the terminals in the active tab and draws a master/stack
+composition:
 
 ```text
 ┌──────────────────────────┬─────────────────────┐
 │                          │       stack 1       │
 │                          ├─────────────────────┤
 │         master           │       stack 2       │
-│        55% inicial       ├─────────────────────┤
+│        55% initially     ├─────────────────────┤
 │                          │       stack …       │
 └──────────────────────────┴─────────────────────┘
 ```
 
-- Un terminal nuevo se convierte en el master.
-- Los terminales restantes comparten el stack verticalmente.
-- Tiled, monocle, foco, orden y proporción se guardan por pestaña.
-- Los terminales siguen siendo los panes originales de Herdr. Cambiar a otro
-  layout muestra su árbol de splits nativo; volver a DWM recompone la vista.
-- Crear, cerrar y navegar debe hacerse con los controles DWM. Los comandos
-  nativos de split/zoom no actúan sobre los bloques visuales de la composición.
+- A new terminal becomes the master.
+- Remaining terminals share the vertical stack evenly.
+- Tiled/monocle mode, focus, order, and master ratio are saved per tab.
+- Terminals remain Herdr's original panes. Switching to another layout shows
+  their native split tree; switching back to DWM recomposes the view.
+- Use DWM controls to create, close, and navigate terminals. Native split and
+  zoom commands do not operate on the visual composition blocks.
 
-## Atajos
+## Keyboard shortcuts
 
-Los atajos se aplican **solo mientras está activo `dwm` o `dwm-modern`**. En
-macOS, `Cmd` es ⌘ y `Ctrl` es ⌃.
+Shortcuts apply **only while `dwm` or `dwm-modern` is active**. On macOS,
+`Cmd` is ⌘ and `Ctrl` is ⌃.
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `Cmd+Shift+Enter`, `Cmd+D`, `Cmd+Shift+D` | Nuevo terminal |
-| `Cmd+Shift+O` | Nuevo terminal con OpenCode |
-| `Cmd+Shift+C` | Nuevo terminal con Claude |
-| `Cmd+J` / `K` (también `L` / `H`) | Enfocar siguiente / anterior |
-| `Cmd+Enter` | Intercambiar el terminal enfocado con el master |
-| `Cmd+M` o `Cmd+Alt+Enter` | Alternar tiled / monocle |
-| `Cmd+Shift+W` | Cerrar el terminal enfocado |
-| `Ctrl+1`…`9` | Enfocar agente por su orden de navegación |
-| `Cmd+Ctrl+Enter` | Crear terminal como master |
-| `Cmd+Ctrl+J` / `K` | Siguiente / anterior |
-| `Cmd+Ctrl+Space` | Intercambiar con master |
-| `Cmd+Ctrl+H` / `L` | Reducir / ampliar el master |
+| `Cmd+Shift+Enter`, `Cmd+D`, `Cmd+Shift+D` | New terminal |
+| `Cmd+Shift+O` | New terminal running OpenCode |
+| `Cmd+Shift+C` | New terminal running Claude |
+| `Cmd+J` / `K` (also `L` / `H`) | Focus next / previous terminal |
+| `Cmd+Enter` | Swap the focused terminal with the master |
+| `Cmd+M` or `Cmd+Alt+Enter` | Toggle tiled / monocle |
+| `Cmd+Shift+W` | Close the focused terminal |
+| `Ctrl+1`…`9` | Focus an agent by navigation order |
+| `Cmd+Ctrl+Enter` | Create a terminal as the master |
+| `Cmd+Ctrl+J` / `K` | Next / previous terminal |
+| `Cmd+Ctrl+Space` | Swap with the master |
+| `Cmd+Ctrl+H` / `L` | Shrink / grow the master |
 | `Cmd+Ctrl+M` / `T` | Monocle / tiled |
-| `Cmd+Ctrl+W` | Cerrar el terminal enfocado |
+| `Cmd+Ctrl+W` | Close the focused terminal |
 
-En Modern, los botones de la barra inferior ofrecen tiled y monocle; los demás
-controles siguen disponibles mediante atajos. `Cmd+Shift+L` conserva el ciclo
-de layouts de Herdr App.
+Modern keeps only tiled and monocle buttons in the footer; the other controls
+remain available through shortcuts. `Cmd+Shift+L` continues to use Herdr App's
+layout cycle.
 
-OpenCode y Claude se inician desde `~/.opencode/bin/opencode` y
-`~/.local/bin/claude`, respectivamente. Si están instalados en otra ruta,
-ajusta los argv en `mods/dwm/main.js`.
+OpenCode and Claude launch from `~/.opencode/bin/opencode` and
+`~/.local/bin/claude`, respectively. If they are installed elsewhere, update
+the argv paths in `mods/dwm/main.js`.
 
-## Instalar
+## Install
 
-1. Instala y abre Herdr App al menos una vez.
-2. Clona o descarga este repositorio.
-3. Desde la carpeta del proyecto:
+1. Install and open Herdr App at least once.
+2. Clone or download this repository.
+3. From the project directory, run:
 
    ```sh
    python3 scripts/install.py
    herdr-app do layout.switch '{"name":"dwm-modern"}'
    ```
 
-El instalador instala el mod y ambos layouts, agrega los atajos con scope de
-layout y se niega a sobrescribir layouts o mods preexistentes que no pertenezcan
-a este proyecto. En Modern usa los mods `pelado-tabs` y `pelado-status` si están
-instalados; de lo contrario, sustituye esos bloques por los mods estándar de
-Herdr. También usa el tema `pelado-nerd` si está disponible. Las sesiones y los
-terminales no se copian.
+The installer installs the mod and both layouts, adds layout-scoped shortcuts,
+and refuses to overwrite existing layouts or mods that do not belong to this
+project. Modern uses `pelado-tabs` and `pelado-status` when available; otherwise
+it substitutes Herdr's standard mods. It also uses the `pelado-nerd` theme when
+present. Sessions and terminals are not copied.
 
-Requisitos: Herdr App con la API de mods descrita en su `~/.config/herdr-app/AGENTS.md`
-y Python 3. Node.js solo hace falta para ejecutar los tests. Para otra carpeta
-de configuración, define `HERDR_APP_HOME`.
+Requirements: Herdr App with the API described in the
+[Herdr App mod guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md),
+and Python 3. Node.js is only needed to run the tests. Set `HERDR_APP_HOME` to
+use a different Herdr configuration directory.
 
-Para volver a otro layout:
+Switch back to another layout with:
 
 ```sh
 herdr-app do layout.switch '{"name":"main"}'
 ```
 
-## Límites conocidos
+## Known limitations
 
-- La composición muestra todos los terminales de la **pestaña activa**, no
-  todas las pestañas o spaces simultáneamente.
-- Una pestaña que contiene panes de mods vuelve a la vista nativa para no
-  ocultar esos panes.
-- Los bloques de composición no son panes nativos; los divisores arrastrables
-  no cambian la proporción guardada. Usa los atajos DWM para ajustar el master.
-- No incluye tags múltiples, ventanas flotantes, varios masters, presets ni
-  favoritos.
+- The composition shows all terminals in the **active tab**, not all tabs or
+  spaces at once.
+- A tab containing mod panes switches back to the native view so those panes
+  are not hidden.
+- Composition blocks are not native panes. Dragging their dividers does not
+  change the saved master ratio; use the DWM shortcuts to resize the master.
+- There are no multiple tags, floating windows, multiple masters, presets, or
+  favorites.
 
-## Desarrollo y publicación
+## Development and GitHub Pages
 
 ```sh
 npm test
@@ -139,15 +139,19 @@ herdr-app check mods/dwm-nav
 herdr-app status
 ```
 
-El modelo de distribución está en `mods/dwm/model.js`; el controlador y sus
-atajos están en `mods/dwm/main.js` y `keys.json`. `layouts/` define la
-estructura visual. Para publicar esta guía también como GitHub Pages, configura
-Pages para publicar desde la rama principal y la carpeta raíz: `index.md`
-incluye este README como página de inicio.
+The tiling model is in `mods/dwm/model.js`; the shared controller and shortcuts
+are in `mods/dwm/main.js` and `keys.json`. `layouts/` defines the visual
+structure. To publish this guide with GitHub Pages, configure Pages to publish
+from the repository's main branch and root folder. `index.md` includes this
+README as the homepage.
 
-## Desinstalar
+## Uninstall
 
-Cambia primero a otro layout. Luego elimina `mods/dwm`, `mods/dwm-nav`,
-`layouts/dwm.json`, `layouts/dwm-modern.json` y sus previews SVG, y quita las
-secciones `layout:dwm` y `layout:dwm-modern` de `keys.json`. No restaures una
-copia completa de teclas si hubo cambios posteriores.
+Switch to another layout first. Then remove `mods/dwm`, `mods/dwm-nav`,
+`layouts/dwm.json`, `layouts/dwm-modern.json` and their SVG previews, and remove
+the `layout:dwm` and `layout:dwm-modern` sections from `keys.json`. Do not
+restore a full keys backup if you made later changes.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
