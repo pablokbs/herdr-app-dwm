@@ -1,0 +1,32 @@
+{
+  "id": "dwm-modern-root",
+  "type": "column",
+  "resizable": false,
+  "background": "canvas",
+  "theme": "pelado-nerd",
+  "terminal_padding": [14, 12],
+  "titlebar": "none",
+  "traffic_lights": [12, 10],
+  "preview": "layouts/dwm-modern.svg",
+  "children": [
+    {
+      "id": "dwm-navigation", "type": "block", "size": { "px": 68 },
+      "window_drag": true, "content": { "mod": "dwm-nav" }
+    },
+    {
+      "id": "work", "type": "column", "resizable": false,
+      "children": [
+        { "id": "dwm-tabs", "type": "block", "size": { "px": 42 },
+          "window_drag": true, "content": { "mod": "pelado-tabs" } },
+        { "id": "work-body", "type": "column", "padding": 8, "children": [
+          { "id": "dwm-work", "type": "block", "content": { "tab": "active" } }
+        ] },
+        { "id": "dwm-footer", "type": "row", "size": { "px": 28 }, "resizable": false,
+          "children": [
+            { "id": "dwm-bar", "type": "block", "size": { "px": 90 }, "content": { "mod": "dwm" } },
+            { "id": "status", "type": "block", "content": { "mod": "pelado-status" } }
+          ] }
+      ]
+    }
+  ]
+}

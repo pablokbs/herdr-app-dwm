@@ -1,0 +1,13 @@
+{
+  "id": "dwm-root",
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [16, 12],
+  "background": "canvas",
+  "preview": "layouts/dwm.svg",
+  "children": [
+    { "id": "dwm-bar", "type": "block", "size": { "px": 42 }, "content": { "mod": "dwm" } },
+    { "id": "dwm-tabs", "type": "block", "size": { "px": 32 }, "content": { "mod": "tabs" } },
+    { "id": "dwm-work", "type": "block", "content": { "tab": "active" } }
+  ]
+}

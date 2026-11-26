@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400">
+  <rect width="640" height="400" fill="#181b1e"/>
+  <rect width="640" height="74" fill="#292d37"/>
+  <g fill="#eeeeee" font-family="sans-serif" font-size="16">
+    <text x="80" y="28">Spaces · project · work · server</text>
+    <text x="18" y="58">Agents · 1 OpenCode · 2 Claude</text>
+    <text x="18" y="390">[]=  [M]</text>
+  </g>
+  <g fill="#22272e" stroke="#566174">
+    <rect x="10" y="84" width="340" height="280" rx="10" stroke="#81b4ff"/>
+    <rect x="360" y="84" width="270" height="135" rx="10"/>
+    <rect x="360" y="229" width="270" height="135" rx="10"/>
+  </g>
+</svg>
