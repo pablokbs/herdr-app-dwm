@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reconcile, workspace, findNode, updateWorkspace } from "../mods/dwm/model.js";
+import { reconcile, workspace, findNode, updateWorkspace, shouldExitMonocleOnNavigation } from "../mods/dwm/model.js";
 
 test("restores a pruned workspace while preserving personal layout nodes", () => {
   const sidebar = { id: "sidebar", size: { px: 310 } };
@@ -38,6 +38,13 @@ test("tile preserves each terminal exactly once and shares stack height equally"
 test("monocle selects a live terminal and falls back after closure", () => {
   assert.equal(workspace(["a", "b"], "monocle", "b", 0.55).active, "dwm-terminal-b");
   assert.equal(workspace(["a"], "monocle", "gone", 0.55).active, "dwm-terminal-a");
+});
+
+test("monocle exits on navigation only when enabled by the layout", () => {
+  assert.equal(shouldExitMonocleOnNavigation("monocle", true), true);
+  assert.equal(shouldExitMonocleOnNavigation("monocle", false), false);
+  assert.equal(shouldExitMonocleOnNavigation("monocle", undefined), false);
+  assert.equal(shouldExitMonocleOnNavigation("tile", true), false);
 });
 
 test("modern updates nested workspace without losing sidebar or status", () => {

@@ -4,6 +4,10 @@ export function reconcile(order, ids) {
   return [...ids.filter(id => !kept.includes(id)), ...kept];
 }
 
+export function shouldExitMonocleOnNavigation(mode, enabled) {
+  return mode === "monocle" && enabled === true;
+}
+
 export function findNode(tree, id) {
   if (tree?.id === id) return tree;
   for (const child of tree?.children ?? []) {

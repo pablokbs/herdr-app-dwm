@@ -1,7 +1,7 @@
 import { View, div } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { checking, focused, panes, spaces, layout, shared, setShared, run, nextCommand, theme, home } from "herdr";
-import { reconcile, workspace, findNode, updateWorkspace } from "./model.js";
+import { checking, focused, panes, spaces, layout, shared, setShared, run, nextCommand, theme, home, props } from "herdr";
+import { reconcile, workspace, findNode, updateWorkspace, shouldExitMonocleOnNavigation } from "./model.js";
 
 const isDwm = name => name === "dwm" || name === "dwm-modern";
 
@@ -41,6 +41,9 @@ export default class Dwm extends View {
     const index = state.order.indexOf(selected);
     if (command === "next" || command === "prev") {
       if (!state.order.length) return;
+      if (shouldExitMonocleOnNavigation(state.mode, props()?.exit_monocle_on_navigation)) {
+        state.mode = "tile";
+      }
       const delta = command === "next" ? 1 : -1;
       state.selected = state.order[(index + delta + state.order.length) % state.order.length];
       run("pane.focus", { terminal: state.selected });

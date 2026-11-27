@@ -14,6 +14,8 @@ Dos layouts de Herdr App inspirados en dwm: master/stack para los terminales de 
 
 En ambos layouts, todos los terminales de la pestaña activa se muestran en tiled: master a la izquierda y stack a la derecha. Monocle muestra solo el terminal seleccionado. El foco usa un borde accent. Cada terminal nuevo se promueve al master; cerrar elimina solo el terminal seleccionado. Orden, modo y proporción se conservan por pestaña. La proporción del master cambia en pasos de 5 puntos, limitada a 20–80%.
 
+El mod acepta `props.exit_monocle_on_navigation` (booleano; por defecto `false`). Si es `true`, navegar al terminal anterior o siguiente desde monocle vuelve a tiled; cada layout puede configurarlo en el bloque del mod `dwm`.
+
 En Modern, seleccionar un space cambia el contexto y seleccionar un agente le da foco. Los puntos de color siguen el estado del agente (`working`, `blocked`, `done`, `idle`) y el estado agregado del space. El orden de agentes conserva el orden ya publicado por otros mods, elimina los que ya no existen y añade los nuevos al final. `Ctrl+1…9` selecciona por ese orden.
 
 La barra de pestañas se oculta cuando el space tiene una sola pestaña. El minimalista muestra todos los controles en la barra; Modern solo deja visibles tiled y monocle. Los otros controles se operan con los atajos del README.

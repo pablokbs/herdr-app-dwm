@@ -58,6 +58,9 @@ composición master/stack:
 - Un terminal nuevo se convierte en el master.
 - Los terminales restantes comparten el stack verticalmente.
 - Tiled, monocle, foco, orden y proporción se guardan por pestaña.
+- Cada layout puede optar por volver a tiled al navegar entre terminales desde
+  monocle mediante `exit_monocle_on_navigation: true` en los `props` del mod
+  `dwm`; por defecto está desactivado.
 - Los terminales siguen siendo los panes originales de Herdr. Cambiar a otro
   layout muestra su árbol de splits nativo; volver a DWM recompone la vista.
 - Crear, cerrar y navegar debe hacerse con los controles DWM. Los comandos
@@ -88,6 +91,21 @@ macOS, `Cmd` es ⌘ y `Ctrl` es ⌃.
 En Modern, los botones de la barra inferior ofrecen tiled y monocle; los demás
 controles siguen disponibles mediante atajos. `Cmd+Shift+L` conserva el ciclo
 de layouts de Herdr App.
+
+### Configurar navegación en monocle
+
+Por defecto, navegar con `Cmd+H/J/K/L` mantiene el modo tiled o monocle actual.
+Para volver a la composición tiled completa al navegar desde monocle, añade esta
+opción al bloque del mod `dwm` en tu layout:
+
+```json
+"content": {
+  "mod": "dwm",
+  "props": { "exit_monocle_on_navigation": true }
+}
+```
+
+Omite la opción o ponla en `false` para que monocle siga activo al navegar.
 
 OpenCode y Claude se inician desde `~/.opencode/bin/opencode` y
 `~/.local/bin/claude`, respectivamente. Si están instalados en otra ruta,

@@ -61,6 +61,9 @@ composition:
 - A new terminal becomes the master.
 - Remaining terminals share the vertical stack evenly.
 - Tiled/monocle mode, focus, order, and master ratio are saved per tab.
+- Layouts can opt into returning to tiled mode on terminal navigation while in
+  monocle by setting `exit_monocle_on_navigation: true` in the `dwm` mod's
+  `props`; it is off by default.
 - Terminals remain Herdr's original panes. Switching to another layout shows
   their native split tree; switching back to DWM recomposes the view.
 - Use DWM controls to create, close, and navigate terminals. Native split and
@@ -91,6 +94,21 @@ Shortcuts apply **only while `dwm` or `dwm-modern` is active**. On macOS,
 Modern keeps only tiled and monocle buttons in the footer; the other controls
 remain available through shortcuts. `Cmd+Shift+L` continues to use Herdr App's
 layout cycle.
+
+### Configure monocle navigation
+
+By default, navigating with `Cmd+H/J/K/L` keeps the current tiled/monocle mode.
+To return to the full tiled composition whenever you navigate from monocle, set
+the option on the `dwm` mod block in your layout:
+
+```json
+"content": {
+  "mod": "dwm",
+  "props": { "exit_monocle_on_navigation": true }
+}
+```
+
+Omit the option or set it to `false` to keep monocle active while navigating.
 
 OpenCode and Claude launch from `~/.opencode/bin/opencode` and
 `~/.local/bin/claude`, respectively. If they are installed elsewhere, update
