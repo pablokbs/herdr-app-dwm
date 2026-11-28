@@ -62,7 +62,9 @@ export default class Dwm extends View {
     } else if (command === "new" || command === "new-opencode" || command === "new-claude") {
       const args = command === "new-opencode"
         ? { argv: [`${home()}/.opencode/bin/opencode`] }
-        : command === "new-claude" ? { argv: [`${home()}/.local/bin/claude`] } : {};
+        : command === "new-claude" ? { argv: [`${home()}/.local/bin/claude`] }
+        // pane.split has no folder argument. Resolve HOME on the target machine.
+        : { argv: ["/bin/sh", "-c", 'cd "$HOME" && exec "${SHELL:-/bin/sh}" -l'] };
       const pane = list.find(p => p.terminal === selected) ?? list[0];
       if (pane) run("pane.split", { pane: pane.pane, direction: "right", ...args });
       else run("tab.new", args);
