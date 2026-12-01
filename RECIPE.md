@@ -28,7 +28,21 @@ La barra de pestañas se oculta cuando el space tiene una sola pestaña. El mini
 
 `mods/dwm-nav/main.js` presenta spaces y agentes en Modern; usa `spaces()`, `agents()`, `focused()`, `theme()`, `setAgentOrder()` y `run()` para selección. Modern usa `pelado-tabs` y `pelado-status` cuando existen; el instalador cambia esos dos bloques por `tabs` y `workspace-status` si no están instalados. El tema `pelado-nerd` también es opcional.
 
-OpenCode y Claude se lanzan como programas configurados por las rutas `~/.opencode/bin/opencode` y `~/.local/bin/claude`, mediante `pane.split` con `argv`. Los mods no usan `exec`, `hc`, red, HTML, CSS ni acceso a archivos.
+OpenCode y Claude se lanzan como programas configurados por las rutas `~/.opencode/bin/opencode` y `~/.local/bin/claude`, mediante `pane.split` con `argv`. El controlador de tiling y la navegación no usan `exec`, `hc` ni red.
+
+Opcionalmente, `scripts/install.py --usage` sustituye el bloque `status` por
+`mods/dwm-usage`: una línea centrada de Claude, Codex y Grok con minibarras
+de consumo, amarillo al 80% y rojo al 95%. Conserva máquina, cantidad de agentes,
+branch y aviso de agentes bloqueados a la izquierda, y Commands a la derecha.
+Actualiza cada 60 segundos con ventana visible, o al hacer clic. Los tooltips
+informan fuente, fecha de lectura y reinicio. Datos vencidos/ausentes muestran `—`.
+
+Este mod sí usa `exec`: ejecuta `collect.py` con Python 3, que consulta usagebar
+para Claude y perfiles explícitos, `account/rateLimits/read` del app-server de
+Codex y `grok usage --json` para Grok. No crea conversaciones. Lee datos locales
+y usa los logins de los proveedores; Grok puede iniciar su servicio local.
+No se habilitan cookies del navegador, el RPC legacy de Grok ni notificaciones.
+Claude/Codex muestran 5h/7d; Grok conserva el período real o la etiqueta `plan`.
 
 ## Watch out
 
@@ -39,5 +53,10 @@ El layout muestra los terminales de la pestaña activa, no todos los tabs simult
 Los atajos son macOS y reemplazan acciones globales de panes solo mientras uno de los dos layouts está activo. `Cmd+Shift+C` reemplaza `tab.new` solo en esos layouts. En otra instalación, revisa conflictos con bindings de `terminal` o `mod:*`. OpenCode y Claude requieren estar en las rutas indicadas o ajustar argv en `mods/dwm/main.js`.
 
 ## Done when
+
+Para cuotas opcionales: `herdr-app check mods/dwm-usage` pasa; en Modern se
+ven las tres suscripciones en una línea, las lecturas ausentes no parecen cero
+y una consulta fallida no presenta el resultado anterior como actual. El repo
+incluye instalación reproducible del recolector y tests de normalización.
 
 `npm test`, `herdr-app check mods/dwm` y `herdr-app check mods/dwm-nav` pasan. En un espacio temporal, crear tres terminales muestra master/stack; monocle muestra uno; navegar cambia el foco; promover cambia el master; ajustar el ancho cambia su proporción; cerrar elimina solo el seleccionado. En Modern, spaces y agentes se pueden seleccionar desde las filas superiores. `herdr-app status` no informa errores.

@@ -142,6 +142,62 @@ Switch back to another layout with:
 herdr-app do layout.switch '{"name":"main"}'
 ```
 
+## Optional subscription usage footer
+
+Show **Claude, Codex, and Grok** side by side in Modern's footer:
+
+```sh
+python3 scripts/install-usagebar.py
+python3 scripts/install.py --usage
+herdr-app do layout.switch '{"name":"dwm-modern"}'
+```
+
+Requires Git, Go, Python 3 and `herdr-app` in PATH. For live Codex/Grok
+readings, install their CLIs in PATH and sign in with `codex login` /
+`grok login`. The build script installs `~/.local/bin/usagebar` from
+[herdr-agent-usage](https://github.com/senna-lang/herdr-agent-usage), pinned to
+`001ae75634a03fb654bd249c1b90131abbb781cf`. Go may download its required
+toolchain. An existing usagebar binary is left untouched.
+
+Each account shows **consumed** percentages: Claude/Codex 5h and 7d windows;
+Grok the period actually returned by its CLI, or `plan` when unspecified.
+Minibars turn yellow at 80% and red at 95%. Missing, expired, or failed readings
+show `—`, never a fabricated zero. Hover for source, status, timestamp and
+reset details; click to refresh. Automatic refresh runs every 60 seconds while
+the window is visible, without overlapping requests.
+
+| Provider | Data source | Troubleshooting |
+|---|---|---|
+| Claude | usagebar reads local Claude usage caches | Cache can lag behind `/usage`; upstream offers optional statusLine integration, not installed here |
+| Codex | `codex app-server --stdio`, `account/rateLimits/read` | Requires a signed-in CLI supporting that method; no prompt or thread is created |
+| Grok | `grok usage --json` | Requires a signed-in CLI; may start Grok's background service; plan names come from the CLI |
+
+The footer reads accounts on **this computer**, even when a remote space is
+selected. `collect.py` calls usagebar, then replaces default Codex/Grok readings
+with live CLI results. Explicit profile configurations or multiple accounts
+keep the upstream collector to avoid attributing the default login's quota to
+another account.
+
+The collector reads agent files outside the mod and queries providers through
+existing logins. Browser-cookie access, legacy Grok RPC fallback, and usage
+notifications are disabled. It does not copy credentials into this repository.
+Configuration: `~/.config/agent-usage-dwm/config.toml`, seeded from
+`config/agent-usage.toml` without overwriting existing settings.
+
+`--usage` installs the optional `dwm-usage` mod and changes Modern's `status`
+block. The previous layout is backed up to
+`layouts/dwm-modern.before-usage.json.bak`. To remove only usage, change that
+block back to `pelado-status` or `workspace-status` and remove `mods/dwm-usage`.
+Avoid restoring the whole backup if you have made later layout changes.
+The minimal layout is unaffected.
+
+### Moving to another Mac
+
+Clone/copy the repository and run the installation commands there. Build
+usagebar on that Mac; do not copy an architecture-specific binary. Sign in
+locally to each CLI. Quota state, sessions, credentials and personal `pelado-*`
+mods are not included in the repository.
+
 ## Known limitations
 
 - The composition shows all terminals in the **active tab**, not all tabs or
@@ -159,6 +215,7 @@ herdr-app do layout.switch '{"name":"main"}'
 npm test
 herdr-app check mods/dwm
 herdr-app check mods/dwm-nav
+herdr-app check mods/dwm-usage
 herdr-app status
 ```
 
@@ -168,12 +225,18 @@ structure. To publish this guide with GitHub Pages, configure Pages to publish
 from the repository's main branch and root folder. `index.md` includes this
 README as the homepage.
 
+The usage view is in `mods/dwm-usage/main.js`, report normalization in
+`model.js`, and CLI collection in `collect.py`. `test/usage.test.js` covers
+missing/stale readings, used-versus-remaining percentages and provider windows.
+
 ## Uninstall
 
 Switch to another layout first. Then remove `mods/dwm`, `mods/dwm-nav`,
 `layouts/dwm.json`, `layouts/dwm-modern.json` and their SVG previews, and remove
 the `layout:dwm` and `layout:dwm-modern` sections from `keys.json`. Do not
 restore a full keys backup if you made later changes.
+If enabled, also remove `mods/dwm-usage`. The optional collector binary and
+`~/.config/agent-usage-dwm` are installed separately; keep them if still in use.
 
 ## License
 

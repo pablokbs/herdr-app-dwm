@@ -4,9 +4,18 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 root = Path(__file__).resolve().parents[1]
 home = Path(os.environ.get("HERDR_APP_HOME", Path.home() / ".config/herdr-app"))
+with_usage = "--usage" in sys.argv
+if with_usage:
+    usage_mod = home / "mods/dwm-usage"
+    if usage_mod.exists() and not (usage_mod / ".herdr-app-dwm").exists():
+        raise SystemExit(f"Refusing to overwrite an unowned mod: {usage_mod}")
+    if not (Path.home() / ".local/bin/usagebar").exists():
+        raise SystemExit("Build usagebar first: python3 scripts/install-usagebar.py")
+    subprocess.run(["herdr-app", "check", str(root / "mods/dwm-usage")], check=True)
 destination = home / "mods/dwm"
 layout = home / "layouts/dwm.json"
 marker = destination / ".herdr-app-dwm"
@@ -70,4 +79,23 @@ backup = home / "keys.before-dwm.json"
 if not backup.exists():
     backup.write_text(original)
 keys_path.write_text(json.dumps(keys, indent=2) + "\n")
+if with_usage:
+    shutil.copytree(root / "mods/dwm-usage", usage_mod, dirs_exist_ok=True)
+    (usage_mod / ".herdr-app-dwm").touch()
+    config = Path.home() / ".config/agent-usage-dwm/config.toml"
+    config.parent.mkdir(parents=True, exist_ok=True)
+    if not config.exists():
+        shutil.copyfile(root / "config/agent-usage.toml", config)
+    original_layout = modern.read_text()
+    tree = json.loads(original_layout)
+    def usage_status(node):
+        if node.get("id") == "status":
+            node["content"] = {"mod": "dwm-usage"}
+        for child in node.get("children", []):
+            usage_status(child)
+    usage_status(tree)
+    backup_layout = modern.with_suffix(".before-usage.json.bak")
+    if not backup_layout.exists():
+        backup_layout.write_text(original_layout)
+    modern.write_text(json.dumps(tree, indent=2) + "\n")
 print("Installed. Activate: herdr-app do layout.switch '{\"name\":\"dwm\"}'")

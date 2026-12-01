@@ -1,0 +1,8 @@
+[ui]
+providers = ["claude", "codex", "grok"]
+limit_percent = "used"
+cache_display = false
+
+[notify]
+enabled = false
+delivery = "external"
